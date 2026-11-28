@@ -59,7 +59,7 @@ else
   [ -n "$TAG" ] || fail "Could not resolve the latest release tag"
   APP_DIR="$DOCTILING_HOME/app-$TAG"
   if [ ! -d "$APP_DIR" ]; then
-    say "Downloading Doctiling $TAG…"
+    say "Downloading Doctiling ${TAG}…"
     curl -fsSL "https://github.com/$REPO/releases/download/$TAG/doctiling-standalone.tar.gz" \
       -o "$DOCTILING_HOME/doctiling-standalone.tar.gz"
     mkdir -p "$APP_DIR"
