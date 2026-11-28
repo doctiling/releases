@@ -43,13 +43,14 @@ if (Test-Path $Current) { Remove-Item $Current -Force -Recurse:$false }
 New-Item -ItemType Junction -Path $Current -Target $AppDir | Out-Null
 
 # --- License ------------------------------------------------------------------
-# Proprietary, not open source. Stated once, at install time, so nobody can
+# Proprietary, paid license, not open source. Stated once, at install time, so nobody can
 # claim the tarball arrived without terms.
 $LicenseSrc = Join-Path $AppDir 'LICENSE'
 if (Test-Path $LicenseSrc) {
   Copy-Item $LicenseSrc (Join-Path $Home_ 'LICENSE') -Force
-  Say 'Doctiling is proprietary software, licensed for your own internal use.'
+  Say 'Doctiling is proprietary software: using it requires a paid license in force.'
   Say "By installing it you accept $Home_\LICENSE (no redistribution or resale)."
+  Say 'Buy or renew a license: https://www.doctiling.app/es#self-host'
 }
 
 # --- .env: generate every key the app needs ----------------------------------

@@ -70,12 +70,13 @@ fi
 ln -sfn "$APP_DIR" "$DOCTILING_HOME/current"
 
 # --- License ------------------------------------------------------------------
-# Proprietary, not open source. Saying so once, at install time, is the whole
+# Proprietary, paid license, not open source. Saying so once, at install time, is the whole
 # mechanism: nobody can claim the tarball arrived without terms.
 if [ -f "$APP_DIR/LICENSE" ]; then
   cp "$APP_DIR/LICENSE" "$DOCTILING_HOME/LICENSE"
-  say "Doctiling is proprietary software, licensed for your own internal use."
+  say "Doctiling is proprietary software: using it requires a paid license in force."
   say "By installing it you accept $DOCTILING_HOME/LICENSE (no redistribution or resale)."
+  say "Buy or renew a license: https://www.doctiling.app/es#self-host"
 fi
 
 # --- .env: generate every key the app needs ----------------------------------
